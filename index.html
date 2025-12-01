@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timer Suite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span>Timer Suite</span>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-target="home" data-theme="default">Home</li>
+                <li data-target="stopwatch" data-theme="blue">Stopwatch</li>
+                <li data-target="countdown" data-theme="red">Countdown</li>
+                <li data-target="split-lap" data-theme="indigo">Split Lap</li>
+                <li data-target="interval" data-theme="orange">Interval</li>
+                <li data-target="clock" data-theme="green">Clock</li>
+                <li data-target="alarm" data-theme="yellow">Alarm</li>
+                <li data-target="metronome" data-theme="purple">Metronome</li>
+                <li data-target="chess" data-theme="gray">Chess Clock</li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            <!-- Home Dashboard -->
+            <section id="home" class="tool-section active">
+                <div class="hero">
+                    <h1>Free Online Stopwatch & Timer Tools</h1>
+                    <p>Simple, fast, distraction-free time tools for everyone.</p>
+                </div>
+                <div class="tools-grid">
+                    <div class="tool-card" data-target="stopwatch" data-theme="blue">
+                        <div class="icon">⏱️</div>
+                        <h3>Stopwatch</h3>
+                    </div>
+                    <div class="tool-card" data-target="countdown" data-theme="red">
+                        <div class="icon">⏳</div>
+                        <h3>Countdown</h3>
+                    </div>
+                    <div class="tool-card" data-target="split-lap" data-theme="indigo">
+                        <div class="icon">🏁</div>
+                        <h3>Split Lap</h3>
+                    </div>
+                    <div class="tool-card" data-target="interval" data-theme="orange">
+                        <div class="icon">🔄</div>
+                        <h3>Interval</h3>
+                    </div>
+                    <div class="tool-card" data-target="clock" data-theme="green">
+                        <div class="icon">🕰️</div>
+                        <h3>Clock</h3>
+                    </div>
+                    <div class="tool-card" data-target="alarm" data-theme="yellow">
+                        <div class="icon">⏰</div>
+                        <h3>Alarm</h3>
+                    </div>
+                    <div class="tool-card" data-target="metronome" data-theme="purple">
+                        <div class="icon">🎵</div>
+                        <h3>Metronome</h3>
+                    </div>
+                    <div class="tool-card" data-target="chess" data-theme="gray">
+                        <div class="icon">♟️</div>
+                        <h3>Chess Clock</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stopwatch Section -->
+            <section id="stopwatch" class="tool-section">
+                <h2>Stopwatch</h2>
+                <div class="timer-display" id="sw-display">00:00:00.00</div>
+                <div class="controls">
+                    <button id="sw-start" class="btn primary">Start</button>
+                    <button id="sw-stop" class="btn secondary" disabled>Stop</button>
+                    <button id="sw-reset" class="btn danger" disabled>Reset</button>
+                </div>
+            </section>
+
+            <!-- Countdown Section -->
+            <section id="countdown" class="tool-section">
+                <h2>Countdown</h2>
+                <div class="timer-display" id="cd-display">00:00:00</div>
+                <div class="input-group">
+                    <input type="number" id="cd-hours" placeholder="H" min="0" max="99">
+                    <input type="number" id="cd-minutes" placeholder="M" min="0" max="59">
+                    <input type="number" id="cd-seconds" placeholder="S" min="0" max="59">
+                </div>
+                <div class="presets">
+                    <button class="btn-chip" data-time="60">1 Min</button>
+                    <button class="btn-chip" data-time="300">5 Min</button>
+                    <button class="btn-chip" data-time="600">10 Min</button>
+                </div>
+                <div class="controls">
+                    <button id="cd-start" class="btn primary">Start</button>
+                    <button id="cd-stop" class="btn secondary" disabled>Pause</button>
+                    <button id="cd-reset" class="btn danger">Reset</button>
+                </div>
+            </section>
+
+            <!-- Split Lap Section -->
+            <section id="split-lap" class="tool-section">
+                <h2>Split Lap Timer</h2>
+                <div class="timer-display" id="sl-display">00:00:00.00</div>
+                <div class="controls">
+                    <button id="sl-start" class="btn primary">Start</button>
+                    <button id="sl-lap" class="btn secondary" disabled>Lap</button>
+                    <button id="sl-stop" class="btn danger" disabled>Stop</button>
+                    <button id="sl-reset" class="btn danger" disabled>Reset</button>
+                </div>
+                <div class="laps-container" id="sl-laps">
+                    <!-- Laps will appear here -->
+                </div>
+            </section>
+
+            <!-- Interval Timer Section -->
+            <section id="interval" class="tool-section">
+                <h2>Interval Timer</h2>
+                <div class="timer-display" id="int-display">00:00</div>
+                <div class="status-badge" id="int-status">Ready</div>
+                <div class="interval-inputs">
+                    <div class="input-wrapper">
+                        <label>Work (sec)</label>
+                        <input type="number" id="int-work" value="30">
+                    </div>
+                    <div class="input-wrapper">
+                        <label>Rest (sec)</label>
+                        <input type="number" id="int-rest" value="10">
+                    </div>
+                    <div class="input-wrapper">
+                        <label>Rounds</label>
+                        <input type="number" id="int-rounds" value="5">
+                    </div>
+                </div>
+                <div class="controls">
+                    <button id="int-start" class="btn primary">Start</button>
+                    <button id="int-stop" class="btn secondary" disabled>Pause</button>
+                    <button id="int-reset" class="btn danger">Reset</button>
+                </div>
+            </section>
+
+            <!-- Digital Clock Section -->
+            <section id="clock" class="tool-section">
+                <h2>Digital Clock</h2>
+                <div class="clock-display" id="clock-time">00:00:00</div>
+                <div class="date-display" id="clock-date">Monday, January 1</div>
+            </section>
+
+            <!-- Alarm Clock Section -->
+            <section id="alarm" class="tool-section">
+                <h2>Alarm Clock</h2>
+
+                <div class="alarm-wrapper">
+
+                    <div class="alarm-input-card">
+                        <label for="alarm-hour">Set Time</label>
+
+                        <div class="alarm-time-row">
+                            <input type="number" id="alarm-hour" min="1" max="12" placeholder="H">
+                            <input type="number" id="alarm-minute" min="0" max="59" placeholder="M">
+                            <select id="alarm-ampm">
+                                <option value="AM">AM</option>
+                                <option value="PM">PM</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button id="alarm-set" class="btn primary alarm-btn">➕ Add Alarm</button>
+                </div>
+
+                <h3 class="alarm-list-title">Active Alarms</h3>
+                <div id="alarm-list" class="alarm-list"></div>
+            </section>
+
+
+
+            <!-- Metronome Section -->
+            <section id="metronome" class="tool-section">
+                <h2>Metronome</h2>
+                <div class="bpm-display"><span id="metro-bpm-val">60</span> BPM</div>
+                <input type="range" id="metro-slider" min="40" max="218" value="60">
+                <div class="controls">
+                    <button id="metro-start" class="btn primary">Start</button>
+                    <button id="metro-stop" class="btn secondary" disabled>Stop</button>
+                </div>
+                <div class="visual-beat" id="metro-visual"></div>
+            </section>
+
+            <!-- Chess Clock Section -->
+            <section id="chess" class="tool-section">
+                <h2>Chess Clock</h2>
+                <div class="chess-container">
+                    <div class="chess-timer active-turn" id="chess-timer-1">05:00</div>
+                    <div class="chess-controls">
+                        <button id="chess-switch" class="btn primary">Switch Turn</button>
+                        <button id="chess-reset" class="btn danger">Reset</button>
+                        <div class="input-wrapper">
+                            <label>Preset</label>
+                            <select id="chess-preset" class="select-input">
+                                <option value="3|2">3+2</option>
+                                <option value="5|0" selected>5+0</option>
+                                <option value="10|0">10+0</option>
+                                <option value="custom">Custom</option>
+                            </select>
+                        </div>
+                        <div class="input-wrapper custom-chess-input" style="display:none;">
+                            <label>Min</label>
+                            <input type="number" id="chess-input" value="5">
+                        </div>
+                        <div class="input-wrapper custom-chess-input" style="display:none;">
+                            <label>Inc</label>
+                            <input type="number" id="chess-inc" value="0">
+                        </div>
+                    </div>
+                    <div class="chess-timer" id="chess-timer-2">05:00</div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
